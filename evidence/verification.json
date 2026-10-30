@@ -1,0 +1,283 @@
+{
+  "source": "Summary of local tool-run diagnostics performed with OpenAI Codex; not independent clinical validation.",
+  "issue_url": "https://github.com/Project-MONAI/MONAI/issues/9242",
+  "pr_url": "https://github.com/Project-MONAI/MONAI/pull/9243",
+  "contribution_commit": "786f8f31e3d490dfe1c5b3764f1f45a621391b12",
+  "initial_reproduction_commit": "4e9b19ccb5199df8648e1dcdd3002a19f9103e8a",
+  "updated_base_verified": "65be740de98d17c92c159ae6597bb50dfc136dfb",
+  "inputs": "Deterministic synthetic arrays, no patient data",
+  "reproduction_before": [
+    {
+      "case": "fresh saver",
+      "expected_shape": [
+        2,
+        3,
+        4
+      ],
+      "actual_shape": [
+        2,
+        3,
+        4
+      ],
+      "expected_voxels": 24,
+      "actual_voxels": 24,
+      "all_values_equal": true
+    },
+    {
+      "case": "first image without channel",
+      "expected_shape": [
+        2,
+        3,
+        4
+      ],
+      "actual_shape": [
+        2,
+        3,
+        4
+      ],
+      "expected_voxels": 24,
+      "actual_voxels": 24,
+      "all_values_equal": true
+    },
+    {
+      "case": "reused saver, metadata=True",
+      "expected_shape": [
+        2,
+        3,
+        4
+      ],
+      "actual_shape": [
+        1,
+        2,
+        3
+      ],
+      "expected_voxels": 24,
+      "actual_voxels": 6,
+      "all_values_equal": false
+    },
+    {
+      "case": "first image without channel",
+      "expected_shape": [
+        2,
+        3,
+        4
+      ],
+      "actual_shape": [
+        2,
+        3,
+        4
+      ],
+      "expected_voxels": 24,
+      "actual_voxels": 24,
+      "all_values_equal": true
+    },
+    {
+      "case": "reused saver, metadata=False",
+      "expected_shape": [
+        2,
+        3,
+        4
+      ],
+      "actual_shape": [
+        1,
+        2,
+        3
+      ],
+      "expected_voxels": 24,
+      "actual_voxels": 6,
+      "all_values_equal": false
+    },
+    {
+      "case": "SaveImaged image",
+      "expected_shape": [
+        2,
+        3,
+        4
+      ],
+      "actual_shape": [
+        2,
+        3,
+        4
+      ],
+      "expected_voxels": 24,
+      "actual_voxels": 24,
+      "all_values_equal": true
+    },
+    {
+      "case": "SaveImaged label",
+      "expected_shape": [
+        2,
+        3,
+        4
+      ],
+      "actual_shape": [
+        1,
+        2,
+        3
+      ],
+      "expected_voxels": 24,
+      "actual_voxels": 6,
+      "all_values_equal": false
+    }
+  ],
+  "reproduction_after": [
+    {
+      "case": "fresh saver",
+      "expected_shape": [
+        2,
+        3,
+        4
+      ],
+      "actual_shape": [
+        2,
+        3,
+        4
+      ],
+      "expected_voxels": 24,
+      "actual_voxels": 24,
+      "all_values_equal": true
+    },
+    {
+      "case": "first image without channel",
+      "expected_shape": [
+        2,
+        3,
+        4
+      ],
+      "actual_shape": [
+        2,
+        3,
+        4
+      ],
+      "expected_voxels": 24,
+      "actual_voxels": 24,
+      "all_values_equal": true
+    },
+    {
+      "case": "reused saver, metadata=True",
+      "expected_shape": [
+        2,
+        3,
+        4
+      ],
+      "actual_shape": [
+        2,
+        3,
+        4
+      ],
+      "expected_voxels": 24,
+      "actual_voxels": 24,
+      "all_values_equal": true
+    },
+    {
+      "case": "first image without channel",
+      "expected_shape": [
+        2,
+        3,
+        4
+      ],
+      "actual_shape": [
+        2,
+        3,
+        4
+      ],
+      "expected_voxels": 24,
+      "actual_voxels": 24,
+      "all_values_equal": true
+    },
+    {
+      "case": "reused saver, metadata=False",
+      "expected_shape": [
+        2,
+        3,
+        4
+      ],
+      "actual_shape": [
+        2,
+        3,
+        4
+      ],
+      "expected_voxels": 24,
+      "actual_voxels": 24,
+      "all_values_equal": true
+    },
+    {
+      "case": "SaveImaged image",
+      "expected_shape": [
+        2,
+        3,
+        4
+      ],
+      "actual_shape": [
+        2,
+        3,
+        4
+      ],
+      "expected_voxels": 24,
+      "actual_voxels": 24,
+      "all_values_equal": true
+    },
+    {
+      "case": "SaveImaged label",
+      "expected_shape": [
+        2,
+        3,
+        4
+      ],
+      "actual_shape": [
+        2,
+        3,
+        4
+      ],
+      "expected_voxels": 24,
+      "actual_voxels": 24,
+      "all_values_equal": true
+    }
+  ],
+  "regression_tests": {
+    "cases": 9,
+    "before_failures": 9,
+    "after_passes": 9
+  },
+  "focused_tests": {
+    "total": 70,
+    "passed": 52,
+    "skipped": 18,
+    "skip_reason": "ITK not installed",
+    "new_tests_included_in_passed_count": 9
+  },
+  "whole_checkout_checks": {
+    "black": "passed",
+    "isort": "passed",
+    "ruff": "passed",
+    "copyright_headers": "passed",
+    "pyrefly": {
+      "exit_code": 0,
+      "errors": 0,
+      "suppressed": 781,
+      "warnings": 72
+    }
+  },
+  "not_run_locally": [
+    "full integration suite",
+    "distributed tests",
+    "other OS/Python combinations",
+    "documentation build"
+  ],
+  "environment": {
+    "python": "3.14.7",
+    "machine": "arm64",
+    "packages": {
+      "torch": "2.15.0",
+      "numpy": "2.5.4",
+      "nibabel": "5.4.2",
+      "parameterized": "0.9.0",
+      "black": "26.10.0",
+      "isort": "9.0.2",
+      "ruff": "0.16.10",
+      "pre-commit": "4.7.0",
+      "pyrefly": "1.4.0"
+    }
+  },
+  "publication": "Issue and PR submitted; merge status must be checked on the official PR page"
+}
