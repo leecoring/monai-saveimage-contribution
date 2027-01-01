@@ -87,3 +87,11 @@ data_kwargs = self.data_kwargs.copy()
 제출 후에는 GitHub의 자동 검사와 관리자 리뷰를 확인하고, 필요한 수정·검증·답변을 이어갑니다. 2026-10-31 00:16 한국 시간에 확인한 기록에서는 관리자 실행 승인이 필요한 검사와 사람 리뷰가 대기 중이었습니다. 최신 상태는 항상 공식 PR 링크를 기준으로 확인합니다.
 
 이 저장소는 기여 과정을 설명하는 포트폴리오 문서입니다. MONAI 소스 전체는 [공식 저장소](https://github.com/Project-MONAI/MONAI)와 [내 fork](https://github.com/leecoring/MONAI)에 있습니다. 코드 인용의 출처와 라이선스는 [ATTRIBUTION.md](ATTRIBUTION.md)를 참고하세요.
+
+<!-- docs:faq:7e6f5275 -->
+## FAQ
+
+Some frequent issues and their usual causes.
+
+- The service does not start: check the configuration and the log output.
+<!-- /docs:faq:7e6f5275 -->
